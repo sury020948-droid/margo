@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.margo.widget">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 설치한 Margo 앱(WebAPK)을 찾아 그 앱으로 열려고(Briefing.java의 open). 그 앱의 패키지 이름을 미리 알 수 없어서 다른 앱 목록을 봐야 함 -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <application android:label="Margo 위젯" android:icon="@drawable/icon">
+        <!-- 앱 아이콘을 누르면 홈 화면에 위젯을 놓을지 바로 물어봄 -->
+        <activity android:name=".Add" android:exported="true" android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <receiver android:name=".Briefing" android:label="아침 인사" android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget" />
+        </receiver>
+        <!-- 「다가오는 일정」: 아침 인사와 따로 놓아 각자 옮기고 크기를 바꿀 수 있음 (그리기는 Briefing.java의 Load) -->
+        <receiver android:name=".Schedule" android:label="다가오는 일정" android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/schedule" />
+        </receiver>
+    </application>
+</manifest>

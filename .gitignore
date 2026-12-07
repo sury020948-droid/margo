@@ -1,0 +1,29 @@
+# 개인 노트 데이터 (실제 노트 내용은 올리지 않음)
+notes/
+.backup/
+
+# 빌드/생성 산출물
+dist/
+graphify-out/
+.planning/graphs/
+node_modules/
+mcp-server/node_modules/
+
+# 민감한 설정값 (API 키, 토큰 등)
+.env
+.env.*
+*.local.json
+secrets.json
+.dev.vars
+.wrangler/
+
+# 홈 화면 위젯 빌드 결과 (APK 안에 위젯 열쇠가 들어감)
+android/build/
+
+# 공개 저장소에 올리지 않는 개인 문서
+codebase_dump.txt
+작업기록.md
+MIGRATION.md
+PLAN.md
+.planning/
+public/ck/

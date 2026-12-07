@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 앱 어두운 테마와 같은 색 (src/styles.css) -->
+<resources>
+    <color name="bg">#FF1C1B1A</color>
+    <color name="text">#DBFFFCF6</color>
+    <color name="sub">#8FFFFCF6</color>
+</resources>

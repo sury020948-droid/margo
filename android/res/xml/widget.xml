@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 30분마다 새로 받음(안드로이드가 허락하는 가장 짧은 간격). 처음엔 4×2칸, 가로·세로로 늘이고 줄일 수 있음 -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="180dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="70dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:resizeMode="horizontal|vertical"
+    android:updatePeriodMillis="1800000"
+    android:initialLayout="@layout/briefing"
+    android:previewLayout="@layout/briefing"
+    android:widgetCategory="home_screen" />

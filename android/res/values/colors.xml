@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 앱 밝은 테마와 같은 색 (src/styles.css의 bg, text, text-2). 어두운 모드는 values-night -->
+<resources>
+    <color name="bg">#FFF6F5F1</color>
+    <color name="text">#FF2F2C27</color>
+    <color name="sub">#AD2F2C27</color>
+</resources>

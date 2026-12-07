@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 「다가오는 일정」 위젯: 맨 위 제목 줄(+ 새로 고침), 그 아래 밀어서 넘기는 일정 목록. 누르면 일정 DB -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/cal"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg"
+    android:orientation="vertical"
+    android:padding="16dp">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <TextView
+            android:id="@+id/head"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="다가오는 일정"
+            android:textColor="@color/sub"
+            android:textSize="12sp" />
+        <TextView
+            android:id="@+id/refresh"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="새로 고침"
+            android:paddingStart="16dp"
+            android:text="↻"
+            android:textColor="@color/sub"
+            android:textSize="18sp" />
+    </LinearLayout>
+    <!-- 일정 목록(한 칸 = layout/event.xml): 위아래로 밀면 뒤의 일정도 보임. 목록이 비면 아래 글이 대신 보임 -->
+    <ListView
+        android:id="@+id/list"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="@null"
+        android:dividerHeight="0dp" />
+    <TextView
+        android:id="@+id/empty"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingTop="8dp"
+        android:text="일정을 불러오는 중…"
+        android:textColor="@color/text"
+        android:textSize="14sp" />
+</LinearLayout>

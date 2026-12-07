@@ -1,0 +1,17 @@
+// Cloudflare 배포 설정 (npm run deploy). 비밀값(PASSWORD, MCP_KEY, GOOGLE_*)은 wrangler secret으로 따로 넣음.
+{
+  "name": "margo",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/files/*", "/mcp/*"]
+  },
+  "durable_objects": { "bindings": [{ "name": "VAULT", "class_name": "Vault" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Vault"] }],
+  "observability": { "enabled": true }
+}
